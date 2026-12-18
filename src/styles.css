@@ -1,0 +1,276 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NURSERY-GUARD — Student facial recognition for nursery schools
+ * Friendly, light, tablet-first aesthetic: soft blue, white, light green.
+ * Single light theme (no dark mode).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Readability: nothing below 15px; helper text 15px, body/labels/buttons 16px+ */
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.4rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-soft: var(--accent-soft);
+  --color-success-soft: var(--success-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-scan: var(--scan);
+  --color-grid: var(--grid);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.985 0.008 230);
+  --foreground: oklch(0.28 0.03 245);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.03 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.03 245);
+  --primary: oklch(0.52 0.13 235);
+  --primary-foreground: oklch(0.99 0.01 220);
+  --secondary: oklch(0.95 0.018 225);
+  --secondary-foreground: oklch(0.35 0.03 245);
+  --muted: oklch(0.96 0.012 225);
+  --muted-foreground: oklch(0.42 0.03 245);
+  --accent: oklch(0.86 0.12 150);
+  --accent-foreground: oklch(0.3 0.06 150);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.99 0.01 220);
+  --success: oklch(0.47 0.12 150);
+  --success-foreground: oklch(0.99 0.01 220);
+  --warning: oklch(0.82 0.14 70);
+  --warning-foreground: oklch(0.3 0.05 70);
+  /* darker amber for warning TEXT on light backgrounds (AA contrast) */
+  --warning-strong: oklch(0.45 0.11 65);
+  /* solid light tints for pills and tiles that contain text */
+  --primary-soft: oklch(0.94 0.03 235);
+  --accent-soft: oklch(0.95 0.04 150);
+  --warning-soft: oklch(0.96 0.05 90);
+  --success-soft: oklch(0.95 0.04 150);
+  --destructive-soft: oklch(0.95 0.04 25);
+  --border: oklch(0.88 0.015 225 / 75%);
+  --input: oklch(0.92 0.012 225);
+  --ring: oklch(0.52 0.13 235);
+  --scan: oklch(0.62 0.13 235);
+  --grid: oklch(0.62 0.13 235 / 9%);
+  --chart-1: oklch(0.62 0.13 235);
+  --chart-2: oklch(0.7 0.15 150);
+  --chart-3: oklch(0.82 0.14 70);
+  --chart-4: oklch(0.7 0.18 300);
+  --chart-5: oklch(0.62 0.2 25);
+  --sidebar: oklch(0.97 0.012 225);
+  --sidebar-foreground: oklch(0.28 0.03 245);
+  --sidebar-primary: oklch(0.62 0.13 235);
+  --sidebar-primary-foreground: oklch(0.99 0.01 220);
+  --sidebar-accent: oklch(0.9 0.05 150);
+  --sidebar-accent-foreground: oklch(0.3 0.06 150);
+  --sidebar-border: oklch(0.88 0.015 225 / 75%);
+  --sidebar-ring: oklch(0.62 0.13 235);
+}
+
+.dark {
+  --background: oklch(0.985 0.008 230);
+  --foreground: oklch(0.28 0.03 245);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.03 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.03 245);
+  --primary: oklch(0.62 0.13 235);
+  --primary-foreground: oklch(0.99 0.01 220);
+  --secondary: oklch(0.95 0.018 225);
+  --secondary-foreground: oklch(0.35 0.03 245);
+  --muted: oklch(0.96 0.012 225);
+  --muted-foreground: oklch(0.52 0.03 245);
+  --accent: oklch(0.86 0.12 150);
+  --accent-foreground: oklch(0.3 0.06 150);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0.01 220);
+  --success: oklch(0.7 0.15 150);
+  --success-foreground: oklch(0.99 0.01 220);
+  --warning: oklch(0.82 0.14 70);
+  --warning-foreground: oklch(0.3 0.05 70);
+  --border: oklch(0.88 0.015 225 / 75%);
+  --input: oklch(0.92 0.012 225);
+  --ring: oklch(0.62 0.13 235);
+  --scan: oklch(0.62 0.13 235);
+  --grid: oklch(0.62 0.13 235 / 9%);
+  --chart-1: oklch(0.62 0.13 235);
+  --chart-2: oklch(0.7 0.15 150);
+  --chart-3: oklch(0.82 0.14 70);
+  --chart-4: oklch(0.7 0.18 300);
+  --chart-5: oklch(0.62 0.2 25);
+  --sidebar: oklch(0.97 0.012 225);
+  --sidebar-foreground: oklch(0.28 0.03 245);
+  --sidebar-primary: oklch(0.62 0.13 235);
+  --sidebar-primary-foreground: oklch(0.99 0.01 220);
+  --sidebar-accent: oklch(0.9 0.05 150);
+  --sidebar-accent-foreground: oklch(0.3 0.06 150);
+  --sidebar-border: oklch(0.88 0.015 225 / 75%);
+  --sidebar-ring: oklch(0.62 0.13 235);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft dotted backdrop for camera panels */
+.scan-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Animated scan line */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2200%);
+    opacity: 0;
+  }
+}
+.scanline {
+  animation: scanline 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--color-primary) 0%, transparent);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+
+  /*
+ * Tablet readability (768px–1023px): every button, menu row, tab, input and
+ * select gets a 48px minimum tap target.
+ */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    button,
+    [role="button"],
+    [role="menuitem"],
+    [role="tab"],
+    select,
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea {
+      min-height: 48px;
+    }
+  }
+}
+.blink {
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: pop-in 0.35s ease-out both;
+}
